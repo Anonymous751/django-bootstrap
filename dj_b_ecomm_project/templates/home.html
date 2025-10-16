@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home | ShopEase{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ===============================
+   HERO / BANNER
+================================= */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 400px; /* fixed banner height */
+  background: url("{% static 'images/banner-img.jpg' %}") no-repeat center center;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Dark overlay */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 1;
+}
+
+/* Content above overlay */
+.hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+}
+
+/* ===============================
+   PRODUCTS
+================================= */
+.products .card {
+  transition: transform 0.2s;
+}
+
+.products .card:hover {
+  transform: scale(1.05);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+  <!-- Hero Section -->
+  <section class="hero mb-5">
+    <div class="container">
+      <h1>Welcome to ShopEase</h1>
+      <p>Discover amazing products at unbeatable prices!</p>
+      <a href="#" class="btn btn-light btn-lg mt-3">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="products mb-5">
+    <div class="container">
+      <h2 class="mb-4">Featured Products</h2>
+      <div class="row">
+        {% comment %} {% for i in 1|to:4 %}
+        <div class="col-md-3 mb-4">
+          <div class="card">
+            <img src="{% static 'images/product'|add:i|stringformat:'s'|add:'.jpg' %}" class="card-img-top" alt="Product {{ i }}">
+            <div class="card-body">
+              <h5 class="card-title">Product {{ i }}</h5>
+              <p class="card-text">${{ i|add:20|mul:2 }}.00</p>
+              <a href="#" class="btn btn-dark">Add to Cart</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %} {% endcomment %}
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  console.log("Home page loaded");
+</script>
+{% endblock %}
