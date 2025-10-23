@@ -1,0 +1,42 @@
+<!-- templates/includes/sidebar.html -->
+<div class="list-group mb-4 position-sticky" style="top: 1rem;">
+    <a href="{% url 'dashboard' %}" 
+       class="list-group-item list-group-item-action {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+        <i class="bi bi-speedometer2 me-2"></i> Dashboard
+    </a>
+
+    <a href="{% url 'my_orders' %}" 
+       class="list-group-item list-group-item-action {% if request.resolver_match.url_name == 'my_orders' %}active{% endif %}">
+        <i class="bi bi-bag-check me-2"></i> Orders
+    </a>
+
+    <a href="#" 
+       class="list-group-item list-group-item-action {% if request.resolver_match.url_name == 'products' %}active{% endif %}">
+        <i class="bi bi-box-seam me-2"></i> Products
+    </a>
+
+    <a href="#" 
+       class="list-group-item list-group-item-action {% if request.resolver_match.url_name == 'settings' %}active{% endif %}">
+        <i class="bi bi-gear me-2"></i> Profile Settings
+    </a>
+
+    <a href="{% url 'logout' %}" 
+       class="list-group-item list-group-item-action text-danger">
+        <i class="bi bi-box-arrow-right me-2"></i> Logout
+    </a>
+</div>
+
+{% block extra_css %}
+<style>
+/* Ensure active link background looks good */
+.list-group-item.active {
+    background-color: #0d6efd !important; /* Bootstrap primary */
+    color: white !important;
+    font-weight: 500;
+    border-radius: 0.5rem;
+}
+.list-group-item.active i {
+    color: white !important;
+}
+</style>
+{% endblock  %}

@@ -7,7 +7,14 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('apps.core.urls')),
+<<<<<<< HEAD
     path('', include('apps.accounts.urls')),
+=======
+    path('accounts/', include('apps.accounts.urls')),
+    path('shop/', include('apps.shop.urls')),
+    path('orders/', include('apps.orders.urls')), 
+    
+>>>>>>> 6a671d0 (All Product and Cart Features Done...)
 ]
 
 if settings.DEBUG:

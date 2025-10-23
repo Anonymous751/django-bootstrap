@@ -1,0 +1,21 @@
+{# components/product_card.html #}
+<div class="card text-center h-100">
+  <div class="card-img-container" style="height: 200px; overflow: hidden;">
+    <img
+      src="{{ product.images.url }}"
+      class="card-img-top w-100 h-100"
+      alt="{{ product.name }}"
+      style="object-fit: contain;"
+    />
+  </div>
+  <div class="card-body">
+    <h5 class="card-title">{{ product.name }}</h5>
+    <p class="card-text">₹{{ product.price }}</p>
+    <button
+      class="btn btn-primary add-to-cart-btn"
+      data-product-id="{{ product.id }}"
+    >
+      Add to Cart
+    </button>
+  </div>
+</div>

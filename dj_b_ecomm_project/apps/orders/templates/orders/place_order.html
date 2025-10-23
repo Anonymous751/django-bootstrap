@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Place Order{% endblock %}
+
+{% block content %}
+<div class="container mx-auto p-5">
+    <h2 class="text-2xl font-bold mb-4">Checkout</h2>
+
+    <!-- Cart badge -->
+    <div class="mb-4">
+        <span class="bg-blue-500 text-white px-3 py-1 rounded-full">
+            Cart Items: {{ cart_count }}
+        </span>
+    </div>
+
+    <div class="bg-gray-100 p-4 rounded-lg max-w-md">
+        <h3 class="text-xl font-semibold mb-2">Total: ₹{{ cart_total }}</h3>
+
+        <form method="post">
+            {% csrf_token %}
+            <p class="mb-2 text-gray-700">Enter credit card details (optional for demo)</p>
+            <input type="text" name="name_on_card" placeholder="Name on Card" class="w-full p-2 mb-2 border rounded">
+            <input type="text" name="card_number" placeholder="Card Number" class="w-full p-2 mb-2 border rounded">
+            <input type="text" name="expiry" placeholder="MM/YY" class="w-full p-2 mb-2 border rounded">
+            <input type="text" name="cvv" placeholder="CVV" class="w-full p-2 mb-4 border rounded">
+
+            <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded w-full">
+                Place Order
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

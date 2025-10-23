@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}Dashboard / ShopEase{% endblock title %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3 col-lg-2 mb-4">
+      {% include 'accounts/includes/sidebar.html' %}
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-9 col-lg-10">
+      <div class="row mb-4 text-center">
+        <div class="col-12">
+          <h2 class="fw-bold">Welcome, {{ request.user.username }}</h2>
+          <p class="text-muted">Manage your account, track orders, and explore analytics all in one place.</p>
+          <hr />
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Profile Card -->
+        <div class="col-md-4">
+          <div class="card shadow-sm border-0 text-center h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+              <div>
+                <img
+                  src="{% if request.user.profile_image %}{{ request.user.profile_image.url }}{% else %}{% static 'images/profile-placeholder.png' %}{% endif %}"
+                  class="rounded-circle mb-3"
+                  width="100"
+                  height="100"
+                />
+                <h5 class="card-title">{{ request.user.username }}</h5>
+                <p class="text-muted">{{ request.user.email }}</p>
+              </div>
+              <div class="mt-3">
+                <a href="#" class="btn btn-primary btn-sm w-100">View Profile</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders Card -->
+        <div class="col-md-4">
+          <div class="card shadow-sm border-0 h-100">
+            <img src="{% static 'images/order_image.png' %}" class="card-img-top" alt="Orders Image" height="150" style="object-fit:contains;">
+            <div class="card-body text-center d-flex flex-column justify-content-between">
+              <div>
+                <h5 class="card-title">Orders</h5>
+                <p class="text-muted">Check your past and current orders, track shipments, and manage returns.</p>
+              </div>
+              <div class="mt-3">
+                <a href="#" class="btn btn-outline-primary btn-sm w-100">View Orders</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account Settings Card -->
+        <div class="col-md-4">
+          <div class="card shadow-sm border-0 h-100">
+            <img src="{% static 'images/account-settings-11.png' %}" class="card-img-top" alt="Settings Image" height="150" style="object-fit:contains; height:225px; width:225px;">
+            <div class="card-body text-center d-flex flex-column justify-content-between">
+              <div>
+                <h5 class="card-title">Account Settings</h5>
+                <p class="text-muted">Update your personal information, change password, and manage account preferences.</p>
+              </div>
+              <div class="mt-3">
+                <a href="#" class="btn btn-outline-primary btn-sm w-100">Go to Settings</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- /Main Content -->
+  </div>
+  <!-- /Row -->
+</div>
+<!-- /Container -->
+{% endblock content %}

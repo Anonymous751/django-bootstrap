@@ -1,0 +1,45 @@
+    {% extends 'base.html' %}
+    {% load static %}
+
+    {% block content %}
+    <div class="container mt-5">
+    <h2 class="mb-4">🛒 Checkout</h2>
+
+    {% if cart_items %}
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+            <th>Product</th>
+            <th>Image</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total</th>
+            </tr>
+        </thead>
+       <tbody>
+  {% for item in cart_items %}
+  <tr>
+    <td>{{ item.product.name }}</td>
+    <td><img src="{{ item.product.images.url }}" width="60" class="rounded" alt="{{ item.product.name }}"></td>
+    <td>{{ item.quantity }}</td>
+    <td>₹{{ item.product.price }}</td>
+    <td>₹{{ item.total_price|floatformat:2 }}</td>
+  </tr>
+  {% endfor %}
+  <tr class="fw-bold">
+    <td colspan="4" class="text-end">Total:</td>
+    <td>₹{{ cart_total|floatformat:2 }}</td>
+  </tr>
+</tbody>
+        </table>
+    </div>
+
+    <div class="text-end">
+        <a href="{% url 'place_order' %}" class="btn btn-primary btn-lg mb-4">Place Order</a>
+    </div>
+    {% else %}
+        <p class="text-center fs-4">Your cart is empty!</p>
+    {% endif %}
+    </div>
+    {% endblock %}

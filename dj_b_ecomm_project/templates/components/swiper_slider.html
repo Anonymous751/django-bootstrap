@@ -1,0 +1,12 @@
+{# templates/components/swiper_slider.html #}
+<div class="swiper {{ swiper_class }}">
+  <div class="swiper-wrapper">
+    {% for product in products %}
+      <div class="swiper-slide">
+        {% include "components/product_card.html" with product=product %}
+      </div>
+    {% endfor %}
+  </div>
+  <div class="swiper-button-next"></div>
+  <div class="swiper-button-prev"></div>
+</div>

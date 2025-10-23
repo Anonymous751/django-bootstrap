@@ -57,11 +57,25 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+<<<<<<< HEAD
+=======
+                'apps.shop.context_processors.cart_context',  
+>>>>>>> 6a671d0 (All Product and Cart Features Done...)
             ],
         },
     },
 ]
 
+<<<<<<< HEAD
+=======
+AUTHENTICATION_BACKENDS = [
+    'apps.accounts.backends.EmailBackend',   # our custom backend
+    'django.contrib.auth.backends.ModelBackend',  # default
+]
+
+AUTH_USER_MODEL = 'accounts.CustomUser'
+
+>>>>>>> 6a671d0 (All Product and Cart Features Done...)
 WSGI_APPLICATION = 'dj_b_ecomm_project.wsgi.application'
 
 

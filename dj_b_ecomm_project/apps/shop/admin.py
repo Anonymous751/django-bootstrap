@@ -1,3 +1,11 @@
 from django.contrib import admin
+<<<<<<< HEAD
 
 # Register your models here.
+=======
+from .models import Product
+# Register your models here.
+@admin.register(Product)
+class ProductAdmin(admin.ModelAdmin):
+    list_display = ['name', 'price', 'images', 'is_featured', 'is_trending', 'created_at']
+>>>>>>> 6a671d0 (All Product and Cart Features Done...)
